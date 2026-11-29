@@ -114,4 +114,4 @@ All recorded runs are listed explicitly below with their exact sample sizes and 
 ## 8. Limitations, License & Demo
 - **Limitations:** Synthetic fault model in one demo service; self-hosted Flagsmith organisation keys are broad (safety rests on `executor.py` allowlists and dedicated demo org); live LLM latency/quotas depend on chosen free-tier provider.
 - **License & Attribution:** Licensed under **Apache-2.0** (`LICENSE`). `docker/docker-compose.yml` is derived from Flagsmith's `v2.295.2` `docker-compose.yml` (BSD-3-Clause).
-- **Demo Video:** *(Link to be added after recording `DEMO_SCRIPT.md`.)*
+- **Demo Video:** [flagrewind-demo.mp4 (Google Drive, public)](https://drive.google.com/file/d/1VGRPMvF6jeEFUmfu-dOGGPN7-Cp67Fdg/view?usp=drivesdk) — follows [`DEMO_SCRIPT.md`](DEMO_SCRIPT.md) (`https://flagrewind.shashankshashi831431.workers.dev` live showcase).

@@ -3,7 +3,7 @@
 > **Verification Status:** local run; GitHub Actions blocked by an account billing hold.
 > *(No CI badge is displayed here until GitHub Actions workflows run cleanly on GitHub.)*
 
-- **Generated (UTC):** `2026-11-28T13:18:22Z`
+- **Generated (UTC):** `2026-11-29T13:03:31Z`
 - **Command:** `powershell -ExecutionPolicy Bypass -File scripts/verify.ps1`
 - **Python:** `Python 3.11.9`
 - **Overall Result:** **PASS** (`ruff` exit `0`, `pytest` exit `0`)
@@ -28,5 +28,5 @@ All checks passed!
     from starlette.testclient import TestClient as TestClient  # noqa
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-35 passed, 1 warning in 28.02s
+35 passed, 1 warning in 29.19s
 ```
