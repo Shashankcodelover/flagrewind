@@ -36,4 +36,4 @@
 | Live Flagsmith Cloud bootstrap, project reset, and 14-scenario benchmark (10 core + 4 pre-tagged held-out) | **PASS (live Flagsmith Cloud)** | `scripts/bootstrap.py`, `drills/live_suite_runner.py`, `drills/results/live-20261127T022911Z/score_summary.json` |
 | Live Gemini paced ablation (14 scenarios, zero fallbacks) | **PASS (synthetic + live Gemini)** | `drills/ablation_live.py`, `drills/results/llm_vs_rules_synthetic.json` |
 | B1 manual UI triage baseline (`n=3`, same endpoint) | **Pending human run** | `drills/manual_stopwatch.py` (awaiting operator interactive session) |
-| Fresh-clone end-to-end demo & video recording | **PASS (public link verified)** | [`flagrewind-demo.mp4`](https://drive.google.com/file/d/1VGRPMvF6jeEFUmfu-dOGGPN7-Cp67Fdg/view?usp=drivesdk) (`HTTP 200`, `video/mp4`, `2.05 MB` public access; follows `DEMO_SCRIPT.md`) |
+| Fresh-clone end-to-end demo & video recording | **PASS (YouTube Unlisted verified)** | [`flagrewind-demo.mp4`](https://youtu.be/Amk4YWtWoWg) (YouTube Unlisted `< 3 min`; follows `DEMO_SCRIPT.md`) |
