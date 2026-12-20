@@ -12,6 +12,20 @@ requires-python = ">=3.11"
 authors = [
   { name = "Shashank J (Shashankcodelover)" },
 ]
+keywords = ["feature-flags", "flagsmith", "incident-response", "rollback", "sre", "ai-agent"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Intended Audience :: System Administrators",
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: System :: Monitoring",
+]
 dependencies = [
   "typer>=0.12,<1.0",
   "rich>=13.7,<15.0",
@@ -33,6 +47,12 @@ dev = [
 
 [project.scripts]
 flagrewind = "flagrewind.cli:app"
+
+[project.urls]
+Homepage = "https://github.com/Shashankcodelover/flagrewind"
+Repository = "https://github.com/Shashankcodelover/flagrewind"
+Issues = "https://github.com/Shashankcodelover/flagrewind/issues"
+Changelog = "https://github.com/Shashankcodelover/flagrewind/blob/main/CHANGELOG.md"
 
 [tool.setuptools.packages.find]
 where = ["src"]
