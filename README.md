@@ -1,10 +1,34 @@
 # FlagRewind
 
 [![CI](https://github.com/Shashankcodelover/flagrewind/actions/workflows/ci.yml/badge.svg)](https://github.com/Shashankcodelover/flagrewind/actions/workflows/ci.yml)
+[![PyPI version](https://img.shields.io/pypi/v/flagrewind)](https://pypi.org/project/flagrewind/)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](pyproject.toml)
 
 > *"When checkout breaks at 2 a.m., FlagRewind tells you which flag change did it, shows the evidence and the exact undo, and waits for your yes."*
+
+## Quick Install (PyPI)
+
+```bash
+pip install flagrewind
+flagrewind --help
+```
+
+### Offline Rules-Only CLI Example (No LLM Key Required)
+
+```bash
+# 1. Verify config & Flagsmith connectivity (read-only)
+flagrewind doctor --config flagrewind.yaml
+
+# 2. Investigate an incident deterministically with --no-llm
+flagrewind --no-llm investigate INC-0001
+
+# 3. Preview the exact inverse operations (dry-run; never writes without approval)
+flagrewind plan INC-0001
+
+# 4. Export Markdown & JSON incident reports to .flagrewind/incidents/INC-0001/
+flagrewind report INC-0001
+```
 
 FlagRewind is an on-call incident triage and rollback agent that **works with Flagsmith** (built for **Toggle Wars 2026 — Track 02: AI Agents and Feature Flags**). When error rates spike, FlagRewind investigates Flagsmith's change journal, audit logs, runtime error dimensions, and local code references on its own, prepares the exact deterministic inverse change, stops for explicit typed human approval, applies the revert through the Flagsmith Admin API, and verifies recovery.
 
