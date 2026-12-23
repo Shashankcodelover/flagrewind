@@ -2,6 +2,15 @@
 
 All notable changes to FlagRewind will be documented in this file.
 
+## [0.1.1] - Unreleased
+### Added
+- `flagrewind init` creates a starter `flagrewind.yaml` with every environment read-only. It never overwrites an existing file.
+### Fixed
+- `flagrewind <command> --help` works without a config file.
+- A missing config file now points to `flagrewind init`.
+- Rules ranking no longer reports `not_flag_related` when the change journal has gaps. It reports `insufficient_evidence` instead.
+- README install example used invalid command syntax and needed a config file that the package did not provide.
+
 ## [0.1.0] - 2026-11-26
 ### Added
 - Strict Pydantic v2 configuration loader (`flagrewind.yaml`) and Typer CLI (`doctor`, `journal`, `watch`, `investigate`, `plan`, `apply`, `undo`, `report`).

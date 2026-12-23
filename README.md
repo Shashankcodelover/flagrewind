@@ -14,14 +14,14 @@ pip install flagrewind
 flagrewind --help
 ```
 
-### Offline Rules-Only CLI Example (No LLM Key Required)
+### Offline Rules-Only CLI Example (No LLM Key or Flagsmith Account Required)
 
 ```bash
-# 1. Verify config & Flagsmith connectivity (read-only)
-flagrewind doctor --config flagrewind.yaml
+# 1. Create a starter flagrewind.yaml (all environments read-only)
+flagrewind init
 
-# 2. Investigate an incident deterministically with --no-llm
-flagrewind --no-llm investigate INC-0001
+# 2. Describe an incident and investigate it with deterministic rules
+flagrewind --no-llm investigate --symptom "checkout errors"
 
 # 3. Preview the exact inverse operations (dry-run; never writes without approval)
 flagrewind plan INC-0001
@@ -29,6 +29,8 @@ flagrewind plan INC-0001
 # 4. Export Markdown & JSON incident reports to .flagrewind/incidents/INC-0001/
 flagrewind report INC-0001
 ```
+
+With no recorded flag changes yet, FlagRewind reports that it has too little evidence instead of guessing. To investigate real changes, set your project name in `flagrewind.yaml`, export `FLAGSMITH_API_URL` and `FLAGREWIND_ADMIN_KEY`, check the setup with `flagrewind doctor`, and keep `flagrewind journal` running. Global options such as `--config` and `--no-llm` go before the command name.
 
 FlagRewind is an on-call incident triage and rollback agent that **works with Flagsmith** (built for **Toggle Wars 2026 — Track 02: AI Agents and Feature Flags**). When error rates spike, FlagRewind investigates Flagsmith's change journal, audit logs, runtime error dimensions, and local code references on its own, prepares the exact deterministic inverse change, stops for explicit typed human approval, applies the revert through the Flagsmith Admin API, and verifies recovery.
 

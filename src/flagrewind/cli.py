@@ -56,6 +56,7 @@ from flagrewind.report import (
     save_incident_state,
     write_incident_report,
 )
+from flagrewind.starter import STARTER_CONFIG
 from flagrewind.symptoms.demo import (
     DemoSymptomReader,
     DimensionBreakdown,
@@ -86,15 +87,40 @@ class RuntimeContext:
     console: Console
 
 
+@dataclass(slots=True)
+class CliOptions:
+    """Global CLI options, held until a command needs the loaded configuration."""
+
+    config_path: Path
+    no_llm: bool
+
+
 def _make_console() -> Console:
     """Create a Rich console honouring NO_COLOR and safe 80-column wrapping."""
     return Console(width=80)
 
 
 def _require_ctx(ctx: typer.Context) -> RuntimeContext:
-    if not isinstance(ctx.obj, RuntimeContext):
+    """Load and validate configuration for commands that need it."""
+    options = ctx.obj
+    if not isinstance(options, CliOptions):
         raise typer.Exit(code=int(ExitCode.CONFIG_ERROR))
-    return ctx.obj
+    _load_dotenv_if_local(options.config_path)
+    console = _make_console()
+    try:
+        loaded = load_config(options.config_path)
+    except ConfigError as exc:
+        console.print(f"[red]Configuration error:[/red] {exc}")
+        if not options.config_path.exists():
+            console.print("Run `flagrewind init` to create a starter config.")
+        raise typer.Exit(code=int(ExitCode.CONFIG_ERROR)) from exc
+    return RuntimeContext(
+        config_path=options.config_path,
+        config=loaded,
+        state_dir=state_dir_for(options.config_path),
+        no_llm=options.no_llm,
+        console=console,
+    )
 
 
 def _next_incident_id(state_dir: Path) -> str:
@@ -274,22 +300,26 @@ def main(
         typer.Option("--no-llm", help="Force deterministic rules-only ranking (skip LLM)."),
     ] = False,
 ) -> None:
-    """Load and validate configuration before running any subcommand."""
-    _load_dotenv_if_local(config)
+    """Record global options; each command loads the configuration when it needs it."""
+    ctx.obj = CliOptions(config_path=config, no_llm=no_llm)
+
+
+@app.command()
+def init(ctx: typer.Context) -> None:
+    """Create a starter flagrewind.yaml. Never overwrites an existing file."""
+    path: Path = ctx.obj.config_path
     console = _make_console()
     try:
-        loaded = load_config(config)
-    except ConfigError as exc:
-        console.print(f"[red]Configuration error:[/red] {exc}")
+        with path.open("x", encoding="utf-8") as fh:
+            fh.write(STARTER_CONFIG)
+    except FileExistsError as exc:
+        console.print(f"{path} already exists. Nothing was changed.")
         raise typer.Exit(code=int(ExitCode.CONFIG_ERROR)) from exc
-
-    ctx.obj = RuntimeContext(
-        config_path=config,
-        config=loaded,
-        state_dir=state_dir_for(config),
-        no_llm=no_llm,
-        console=console,
-    )
+    except OSError as exc:
+        console.print(f"Could not write {path}: {exc}")
+        raise typer.Exit(code=int(ExitCode.CONFIG_ERROR)) from exc
+    console.print(f"Created {path}. Set your Flagsmith project name, then run:")
+    console.print("  flagrewind doctor")
 
 
 @app.command()

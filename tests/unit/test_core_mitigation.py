@@ -315,7 +315,7 @@ def test_doctor_and_cli_investigate_non_flag(
         c["check"] == "dry_run_write_scope" and c["status"] == "PASS" for c in report["checks"]
     )
 
-    # CLI investigate against empty journal + non-flag demo error
+    # An empty journal cannot rule flags out, so the verdict must not be NOT_FLAG_RELATED
     respx.get("http://localhost:8001/metrics").mock(
         return_value=httpx.Response(200, json={"windows": []})
     )
@@ -325,7 +325,7 @@ def test_doctor_and_cli_investigate_non_flag(
     runner = CliRunner()
     res = runner.invoke(app, ["--config", str(cfg_path), "--no-llm", "investigate"])
     assert res.exit_code == 0
-    assert "NOT_FLAG_RELATED" in res.stdout
+    assert "INSUFFICIENT_EVIDENCE" in res.stdout
 
     # Non-interactive apply must reject with exit code 1
     apply_res = runner.invoke(app, ["--config", str(cfg_path), "apply", "INC-0001"])

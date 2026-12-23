@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "flagrewind"
-version = "0.1.0"
+version = "0.1.1"
 description = "Human-approved on-call agent that identifies Flagsmith changes behind incidents, prepares the exact undo, and verifies recovery."
 readme = "README.md"
 license = { text = "Apache-2.0" }

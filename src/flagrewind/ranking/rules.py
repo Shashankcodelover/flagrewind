@@ -44,7 +44,7 @@ def rank_with_rules(
     confidence_floor: float = 0.6,
 ) -> RankingVerdict:
     """Rank candidates deterministically from evidence bundle without calling any LLM."""
-    if not bundle.candidates:
+    if not bundle.candidates and bundle.journal_complete:
         return RankingVerdict(
             verdict="not_flag_related",
             ranking=[],
@@ -68,20 +68,7 @@ def rank_with_rules(
             )
         )
 
-    writable_candidates = [c for c in bundle.candidates if c.features.env > 0.0]
-    if not writable_candidates:
-        return RankingVerdict(
-            verdict="not_flag_related",
-            ranking=ranked,
-            recommended=RecommendedAction(
-                action="none",
-                change_id=None,
-                why="Changes occurred only in non-writable environments (e.g. staging).",
-            ),
-            questions=["Verify whether production flags drifted outside the journal."],
-        )
-
-    top = writable_candidates[0]
+    # With gaps in the journal, a missing change proves nothing, so never rule flags out.
     if not bundle.journal_complete:
         return RankingVerdict(
             verdict="insufficient_evidence",
@@ -96,6 +83,20 @@ def rank_with_rules(
             ],
         )
 
+    writable_candidates = [c for c in bundle.candidates if c.features.env > 0.0]
+    if not writable_candidates:
+        return RankingVerdict(
+            verdict="not_flag_related",
+            ranking=ranked,
+            recommended=RecommendedAction(
+                action="none",
+                change_id=None,
+                why="Changes occurred only in non-writable environments (e.g. staging).",
+            ),
+            questions=["Verify whether production flags drifted outside the journal."],
+        )
+
+    top = writable_candidates[0]
     if top.rules_score < 0.35 or (
         bundle.error_samples
         and top.features.code == 0.0
