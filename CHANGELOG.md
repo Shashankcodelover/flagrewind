@@ -2,7 +2,7 @@
 
 All notable changes to FlagRewind will be documented in this file.
 
-## [0.1.1] - Unreleased
+## [0.1.1] - 2026-12-23
 ### Added
 - `flagrewind init` creates a starter `flagrewind.yaml` with every environment read-only. It never overwrites an existing file.
 ### Fixed
